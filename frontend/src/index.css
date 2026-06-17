@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-navy text-mist;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  /* Visible keyboard focus ring everywhere, themed to the accent color */
+  :focus-visible {
+    outline: 2px solid #3554FF;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: #6E8BFF;
+  }
+
+  ::selection {
+    background-color: #3554FF;
+    color: #ffffff;
+  }
+
+  /* Thin, quiet scrollbar that matches the technical/drafting aesthetic */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c9cbd2;
+    border-radius: 4px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #2a3142;
+  }
+}
+
+@layer components {
+  /* Blueprint / drafting-paper grid backdrop, used sparingly (hero + section dividers) */
+  .bg-blueprint-grid {
+    background-image:
+      linear-gradient(rgba(20, 23, 28, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 23, 28, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .dark .bg-blueprint-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  }
+
+  /* Sheet-number eyebrow label used above each section heading */
+  .sheet-label {
+    @apply inline-flex items-center gap-2 font-mono text-xs tracking-[0.18em] uppercase text-blueprint-500 dark:text-blueprint-400;
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-blueprint-600 px-6 py-3 font-display text-sm font-semibold text-white transition-all duration-200 hover:bg-blueprint-700 hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-blueprint-600;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-line-light bg-transparent px-6 py-3 font-display text-sm font-semibold text-ink transition-all duration-200 hover:border-blueprint-500 hover:text-blueprint-600 hover:-translate-y-0.5 active:translate-y-0 dark:border-line-dark dark:text-mist dark:hover:border-blueprint-400 dark:hover:text-blueprint-400;
+  }
+
+  .card-surface {
+    @apply rounded-md border border-line-light bg-paper-elevated dark:border-line-dark dark:bg-navy-elevated;
+  }
+
+  .tag-chip {
+    @apply inline-flex items-center rounded-sm border border-line-light px-2.5 py-1 font-mono text-[11px] uppercase tracking-wide text-ink-muted dark:border-line-dark dark:text-mist-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

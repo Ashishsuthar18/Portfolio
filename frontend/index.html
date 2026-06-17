@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Ashish Suthar — B.Tech Computer Engineering Student</title>
+    <meta
+      name="description"
+      content="Portfolio of Ashish Suthar, a B.Tech Computer Engineering student at Indus University, Ahmedabad, aiming to become a Data Analyst / Data Scientist. Explore skills, certifications, and ways to connect."
+    />
+    <meta name="keywords" content="Ashish Suthar, portfolio, computer engineering student, data analyst, data scientist, machine learning, Indus University, projects, resume" />
+    <meta name="author" content="Ashish Suthar" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://ashish-suthar-portfolio.example.com/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ashish Suthar — B.Tech Computer Engineering Student" />
+    <meta
+      property="og:description"
+      content="Explore Ashish's skills, certifications, and education. Aspiring Data Analyst / Data Scientist."
+    />
+    <meta property="og:url" content="https://ashish-suthar-portfolio.example.com/" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ashish Suthar — B.Tech Computer Engineering Student" />
+    <meta name="twitter:description" content="Explore Ashish's skills, certifications, and education." />
+    <meta name="twitter:image" content="/og-image.png" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!--
+      Applies the saved theme before React mounts, so there's no
+      flash of the wrong theme on page load.
+    -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("honey-theme");
+          var theme =
+            saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          if (theme === "dark") {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          /* localStorage unavailable, fall back to light theme */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

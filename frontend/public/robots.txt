@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashish-suthar-portfolio.example.com/sitemap.xml
